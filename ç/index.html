@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Gravity Flip</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tela Inicial -->
+  <div id="screen-start" class="screen active">
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+    <div class="title-container">
+      <div class="title-glow">GRAVITY</div>
+      <div class="title-main">FLIP</div>
+      <div class="title-sub">∞ INFINITE RUNNER ∞</div>
+    </div>
+    <div class="best-score-display" id="start-best">BEST: <span id="start-best-val">0</span></div>
+    <button class="btn-play" id="btn-play">
+      <span class="btn-text">JOGAR</span>
+      <div class="btn-glitch"></div>
+    </button>
+    <div class="hint-text">TOQUE PARA INVERTER A GRAVIDADE</div>
+    <div class="corner-deco tl"></div>
+    <div class="corner-deco tr"></div>
+    <div class="corner-deco bl"></div>
+    <div class="corner-deco br"></div>
+  </div>
+
+  <!-- Tela do Jogo -->
+  <div id="screen-game" class="screen">
+    <canvas id="gameCanvas"></canvas>
+    <div id="hud">
+      <div class="hud-item">
+        <div class="hud-label">SCORE</div>
+        <div class="hud-value" id="score-display">0</div>
+      </div>
+      <div class="hud-item right">
+        <div class="hud-label">BEST</div>
+        <div class="hud-value" id="best-display">0</div>
+      </div>
+    </div>
+    <div id="gravity-indicator">
+      <div class="grav-arrow" id="grav-arrow">▼</div>
+    </div>
+  </div>
+
+  <!-- Tela de Game Over -->
+  <div id="screen-gameover" class="screen">
+    <div class="scanlines"></div>
+    <div class="go-container">
+      <div class="go-glitch-wrap">
+        <div class="go-title" data-text="GAME OVER">GAME OVER</div>
+      </div>
+      <div class="go-scores">
+        <div class="go-score-row">
+          <span class="go-label">PONTUAÇÃO</span>
+          <span class="go-value" id="go-score">0</span>
+        </div>
+        <div class="go-score-row best-row">
+          <span class="go-label">RECORDE</span>
+          <span class="go-value" id="go-best">0</span>
+        </div>
+        <div class="new-record" id="new-record">✦ NOVO RECORDE! ✦</div>
+      </div>
+      <button class="btn-play btn-retry" id="btn-retry">
+        <span class="btn-text">REINICIAR</span>
+        <div class="btn-glitch"></div>
+      </button>
+      <button class="btn-secondary" id="btn-menu">MENU</button>
+    </div>
+    <div class="corner-deco tl"></div>
+    <div class="corner-deco tr"></div>
+    <div class="corner-deco bl"></div>
+    <div class="corner-deco br"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
